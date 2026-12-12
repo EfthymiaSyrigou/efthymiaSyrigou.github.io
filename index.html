@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Efthymia Syrigou — Senior Front-End Developer & Project Manager</title>
+    <title>Efthymia Syrigou — Senior Front-End Developer | Project & Data Management</title>
     <link rel="preconnect" href="https://googleapis.com">
     <link rel="preconnect" href="https://gstatic.com" crossorigin>
     <link href="https://googleapis.com" rel="stylesheet">
@@ -59,8 +59,8 @@
             line-height: 0.92; letter-spacing: -0.03em; text-transform: uppercase;
         }
         .hero-sub {
-            margin-top: 30px; font-size: clamp(1.1rem, 2vw, 1.45rem); color: var(--muted);
-            max-width: 720px;
+            margin-top: 30px; font-size: clamp(1.1rem, 2vw, 1.4rem); color: var(--muted);
+            max-width: 780px;
         }
 
         /* Sections Layout */
@@ -73,30 +73,30 @@
             font-size: clamp(2rem, 4.5vw, 3.5rem); line-height: 1.1; margin-bottom: 50px;
         }
 
-        /* 01 About & Process */
+        /* 01 About & Competencies */
         .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; }
-        .about-text p { font-size: 1.1rem; color: #cccccc; margin-bottom: 20px; }
+        .about-text p { font-size: 1.05rem; color: #cccccc; margin-bottom: 20px; }
         .pillars { display: grid; gap: 20px; }
         .pillar-card {
             background: var(--surface); border: 1px solid var(--border);
             padding: 25px; border-radius: 12px;
         }
-        .pillar-card h4 { font-size: 1.2rem; margin-bottom: 8px; }
+        .pillar-card h4 { font-size: 1.15rem; margin-bottom: 8px; }
         .pillar-card p { font-size: 0.95rem; color: var(--muted); }
 
-        /* 02 Portfolio / Focus Areas */
+        /* 02 Core Competencies */
         .portfolio-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; }
         .project-card {
             background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
             padding: 30px; display: flex; flex-direction: column; justify-content: space-between;
-            min-height: 250px; transition: transform 0.3s ease, border-color 0.3s ease;
+            min-height: 230px; transition: transform 0.3s ease, border-color 0.3s ease;
         }
         .project-card:hover { transform: translateY(-5px); border-color: #555; }
         .project-tag {
             font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.08em;
             color: var(--muted); margin-bottom: 15px; display: inline-block;
         }
-        .project-card h3 { font-size: 1.45rem; margin-bottom: 10px; }
+        .project-card h3 { font-size: 1.4rem; margin-bottom: 10px; }
         .project-card p { color: var(--muted); font-size: 0.95rem; }
 
         /* 03 Stats */
@@ -114,19 +114,22 @@
         .exp-date { color: var(--muted); font-size: 0.9rem; text-transform: uppercase; letter-spacing: 0.05em; }
         .exp-role h4 { font-size: 1.4rem; margin-bottom: 4px; }
         .exp-role span { color: var(--muted); font-size: 0.95rem; display: block; margin-bottom: 12px; }
-        .exp-role p { color: #bbbbbb; max-width: 750px; font-size: 0.98rem; }
-        .tech-tags { margin-top: 12px; display: flex; flex-wrap: wrap; gap: 8px; }
+        .exp-role ul { padding-left: 18px; color: #bbbbbb; max-width: 780px; font-size: 0.96rem; }
+        .exp-role li { margin-bottom: 6px; }
+        .tech-tags { margin-top: 15px; display: flex; flex-wrap: wrap; gap: 8px; }
         .tech-tag {
             font-size: 0.75rem; padding: 4px 10px; border: 1px solid var(--border);
             border-radius: 4px; color: var(--muted);
         }
 
-        /* 05 Stack */
-        .stack-list { display: grid; gap: 25px; max-width: 850px; }
-        .stack-header { display: flex; justify-content: space-between; margin-bottom: 8px; font-size: 0.95rem; }
-        .stack-header span:last-child { color: var(--muted); }
-        .bar-bg { width: 100%; height: 6px; background: var(--surface); border-radius: 4px; overflow: hidden; }
-        .bar-fill { height: 100%; background: var(--text); border-radius: 4px; }
+        /* 06 Technical Skills */
+        .skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 25px; }
+        .skill-box {
+            background: var(--surface); border: 1px solid var(--border);
+            padding: 25px; border-radius: 12px;
+        }
+        .skill-box h4 { font-size: 1.1rem; margin-bottom: 10px; color: var(--text); }
+        .skill-box p { font-size: 0.92rem; color: var(--muted); }
 
         /* Footer */
         footer { padding: 100px 5% 40px; }
@@ -152,13 +155,13 @@
 <body>
 
     <header>
-        <div>BASED IN ATHENS, GREECE // <span id="local-time">--:--:--</span></div>
+        <div>ATHENS, GREECE // <span id="local-time">--:--:--</span></div>
         <nav class="nav-links">
-            <a href="#about">About</a>
-            <a href="#portfolio">Projects</a>
+            <a href="#about">Summary</a>
+            <a href="#competencies">Competencies</a>
             <a href="#experience">Experience</a>
             <a href="#education">Education</a>
-            <a href="#stack">Stack</a>
+            <a href="#skills">Skills</a>
         </nav>
         <a href="mailto:sirigou@hotmail.com" class="btn-contact">Contact Now</a>
     </header>
@@ -166,41 +169,32 @@
     <div class="hero" id="top">
         <div class="hero-meta">
             <span>Senior Front-End Developer | Project & Data Management</span>
-            <span>Available Worldwide</span>
+            <span>Athens, Greece</span>
         </div>
         <h1>Efthymia<br>Syrigou</h1>
         <p class="hero-sub">
-            Senior Software Developer with 20+ years of experience building responsive, user-friendly applications, coordinating technical teams, and leveraging Python & SQL for data analysis.
+            Senior Software Developer with over 20 years of experience developing user-friendly, adaptive, and responsive applications, with a strong focus on cross-browser compatibility, performance, debugging, and testing.
         </p>
     </div>
 
     <section id="about">
-        <span class="sec-label">01 // About</span>
-        <h2 class="sec-title">Who I Am</h2>
+        <span class="sec-label">01 // Professional Summary</span>
+        <h2 class="sec-title">Profile & Approach</h2>
         <div class="about-grid">
             <div class="about-text">
                 <p>
-                    I'm <strong>Efthymia Syrigou</strong>, a Senior Software Developer based in Athens, Greece, with over two decades of experience developing adaptive, cross-browser web and educational applications.
+                    Senior Software Developer with over 20 years of experience developing user-friendly, adaptive, and responsive applications, with a strong focus on cross-browser compatibility, performance, debugging, and testing. Strong knowledge of HTML, JavaScript, CSS, PHP and web technologies, with experience using libraries including jQuery and Bootstrap.
                 </p>
                 <p>
-                    Beyond front-end engineering and UI/UX implementation, I bring deep expertise in project management, team coordination, technical documentation, and quality assurance. Currently pursuing a BSc in Computer Science at the Hellenic Open University while expanding my work in <strong>Python, NumPy, Pandas, and SQL</strong>.
+                    Experience in project management, development team coordination, and task and timeline tracking. Well-developed digital and organizational skills, with an emphasis on accuracy, work quality, and effective collaboration with different teams. Experience in managing technical documentation, verifying information, and preparing reports.
+                </p>
+                <p>
+                    Familiarity with databases, digital tools, and Microsoft Office applications. Ability to learn new applications quickly, follow procedures, organize files, and manage multiple tasks effectively.
                 </p>
             </div>
             <div class="pillars">
                 <div class="pillar-card">
-                    <h4>Discover & Analyze</h4>
-                    <p>Verify requirements, structure technical documentation, manage databases, and prepare accurate analytical reports.</p>
+                    <h4>Front-End & UI/UX Development</h4>
+                    <p>Responsive web applications, user interface and user experience design (UI/UX), cross-browser and device compatibility testing.</p>
                 </div>
                 <div class="pillar-card">
-                    <h4>Design & Implement</h4>
-                    <p>Develop responsive, user-friendly interfaces using HTML5, CSS3/SASS, JavaScript, React, and Bootstrap with strict cross-browser compatibility.</p>
-                </div>
-                <div class="pillar-card">
-                    <h4>Deliver & Coordinate</h4>
-                    <p>Monitor project timelines, guide development teams via Jira, and conduct unit, integration, and QA testing.</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <section id="portfolio">
