@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Efthymia Syrigou — Senior Front-End Developer & Project Manager</title>
+    <link rel="preconnect" href="https://googleapis.com">
+    <link rel="preconnect" href="https://gstatic.com" crossorigin>
+    <link href="https://googleapis.com" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #0a0a0a;
+            --surface: #141414;
+            --border: #262626;
+            --text: #f5f5f5;
+            --muted: #888888;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            font-family: 'Inter', sans-serif;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        h1, h2, h3, h4, .display-font { font-family: 'Space Grotesk', sans-serif; }
+        a { color: inherit; text-decoration: none; }
+
+        /* Top Bar */
+        header {
+            position: fixed; top: 0; width: 100%; z-index: 100;
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 20px 5%;
+            background: rgba(10, 10, 10, 0.85);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border);
+            font-size: 0.85rem; letter-spacing: 0.05em; text-transform: uppercase;
+        }
+        .nav-links { display: flex; gap: 25px; }
+        .nav-links a:hover { color: var(--muted); }
+        .btn-contact {
+            border: 1px solid var(--text); padding: 8px 18px; border-radius: 50px;
+            transition: all 0.3s ease;
+        }
+        .btn-contact:hover { background: var(--text); color: var(--bg); }
+
+        /* Hero Section */
+        .hero {
+            min-height: 90vh; display: flex; flex-direction: column; justify-content: flex-end;
+            padding: 140px 5% 60px; border-bottom: 1px solid var(--border);
+        }
+        .hero-meta {
+            display: flex; justify-content: space-between; flex-wrap: wrap; gap: 20px;
+            color: var(--muted); font-size: 0.9rem; text-transform: uppercase; letter-spacing: 0.08em;
+            margin-bottom: 30px;
+        }
+        .hero h1 {
+            font-size: clamp(3.5rem, 11vw, 9.5rem);
+            line-height: 0.92; letter-spacing: -0.03em; text-transform: uppercase;
+        }
+        .hero-sub {
+            margin-top: 30px; font-size: clamp(1.1rem, 2vw, 1.45rem); color: var(--muted);
+            max-width: 720px;
+        }
+
+        /* Sections Layout */
+        section { padding: 100px 5%; border-bottom: 1px solid var(--border); }
+        .sec-label {
+            font-size: 0.85rem; color: var(--muted); text-transform: uppercase;
+            letter-spacing: 0.1em; margin-bottom: 15px; display: block;
+        }
+        .sec-title {
+            font-size: clamp(2rem, 4.5vw, 3.5rem); line-height: 1.1; margin-bottom: 50px;
+        }
+
+        /* 01 About & Process */
+        .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; }
+        .about-text p { font-size: 1.1rem; color: #cccccc; margin-bottom: 20px; }
+        .pillars { display: grid; gap: 20px; }
+        .pillar-card {
+            background: var(--surface); border: 1px solid var(--border);
+            padding: 25px; border-radius: 12px;
+        }
+        .pillar-card h4 { font-size: 1.2rem; margin-bottom: 8px; }
+        .pillar-card p { font-size: 0.95rem; color: var(--muted); }
+
+        /* 02 Portfolio / Focus Areas */
+        .portfolio-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; }
+        .project-card {
+            background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+            padding: 30px; display: flex; flex-direction: column; justify-content: space-between;
+            min-height: 250px; transition: transform 0.3s ease, border-color 0.3s ease;
+        }
+        .project-card:hover { transform: translateY(-5px); border-color: #555; }
+        .project-tag {
+            font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.08em;
+            color: var(--muted); margin-bottom: 15px; display: inline-block;
+        }
+        .project-card h3 { font-size: 1.45rem; margin-bottom: 10px; }
+        .project-card p { color: var(--muted); font-size: 0.95rem; }
+
+        /* 03 Stats */
+        .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 40px; }
+        .stat-item h3 { font-size: clamp(3rem, 6vw, 5rem); line-height: 1; margin-bottom: 10px; }
+        .stat-item p { color: var(--muted); text-transform: uppercase; font-size: 0.85rem; letter-spacing: 0.08em; }
+
+        /* 04 Experience & Education */
+        .exp-list { display: grid; gap: 35px; }
+        .exp-item {
+            display: grid; grid-template-columns: 220px 1fr; gap: 30px;
+            padding-bottom: 35px; border-bottom: 1px solid var(--border);
+        }
+        .exp-item:last-child { border-bottom: none; padding-bottom: 0; }
+        .exp-date { color: var(--muted); font-size: 0.9rem; text-transform: uppercase; letter-spacing: 0.05em; }
+        .exp-role h4 { font-size: 1.4rem; margin-bottom: 4px; }
+        .exp-role span { color: var(--muted); font-size: 0.95rem; display: block; margin-bottom: 12px; }
+        .exp-role p { color: #bbbbbb; max-width: 750px; font-size: 0.98rem; }
+        .tech-tags { margin-top: 12px; display: flex; flex-wrap: wrap; gap: 8px; }
+        .tech-tag {
+            font-size: 0.75rem; padding: 4px 10px; border: 1px solid var(--border);
+            border-radius: 4px; color: var(--muted);
+        }
+
+        /* 05 Stack */
+        .stack-list { display: grid; gap: 25px; max-width: 850px; }
+        .stack-header { display: flex; justify-content: space-between; margin-bottom: 8px; font-size: 0.95rem; }
+        .stack-header span:last-child { color: var(--muted); }
+        .bar-bg { width: 100%; height: 6px; background: var(--surface); border-radius: 4px; overflow: hidden; }
+        .bar-fill { height: 100%; background: var(--text); border-radius: 4px; }
+
+        /* Footer */
+        footer { padding: 100px 5% 40px; }
+        .footer-cta h2 {
+            font-size: clamp(2.5rem, 7vw, 6rem); line-height: 0.95;
+            text-transform: uppercase; margin-bottom: 30px;
+        }
+        .contact-links { display: flex; flex-wrap: wrap; gap: 25px; align-items: center; margin-top: 20px; }
+        .contact-links a { font-size: 1.1rem; border-bottom: 1px solid var(--muted); padding-bottom: 4px; }
+        .contact-links a:hover { color: var(--muted); }
+        .footer-bottom {
+            margin-top: 80px; padding-top: 30px; border-top: 1px solid var(--border);
+            display: flex; justify-content: space-between; flex-wrap: wrap; gap: 20px;
+            color: var(--muted); font-size: 0.85rem; text-transform: uppercase;
+        }
+
+        @media (max-width: 768px) {
+            .about-grid, .exp-item { grid-template-columns: 1fr; gap: 15px; }
+            .nav-links { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div>BASED IN ATHENS, GREECE // <span id="local-time">--:--:--</span></div>
+        <nav class="nav-links">
+            <a href="#about">About</a>
+            <a href="#portfolio">Projects</a>
+            <a href="#experience">Experience</a>
+            <a href="#education">Education</a>
+            <a href="#stack">Stack</a>
+        </nav>
+        <a href="mailto:sirigou@hotmail.com" class="btn-contact">Contact Now</a>
+    </header>
+
+    <div class="hero" id="top">
+        <div class="hero-meta">
+            <span>Senior Front-End Developer | Project & Data Management</span>
+            <span>Available Worldwide</span>
+        </div>
+        <h1>Efthymia<br>Syrigou</h1>
+        <p class="hero-sub">
+            Senior Software Developer with 20+ years of experience building responsive, user-friendly applications, coordinating technical teams, and leveraging Python & SQL for data analysis.
+        </p>
+    </div>
+
+    <section id="about">
+        <span class="sec-label">01 // About</span>
+        <h2 class="sec-title">Who I Am</h2>
+        <div class="about-grid">
+            <div class="about-text">
+                <p>
+                    I'm <strong>Efthymia Syrigou</strong>, a Senior Software Developer based in Athens, Greece, with over two decades of experience developing adaptive, cross-browser web and educational applications.
+                </p>
+                <p>
+                    Beyond front-end engineering and UI/UX implementation, I bring deep expertise in project management, team coordination, technical documentation, and quality assurance. Currently pursuing a BSc in Computer Science at the Hellenic Open University while expanding my work in <strong>Python, NumPy, Pandas, and SQL</strong>.
+                </p>
+            </div>
+            <div class="pillars">
+                <div class="pillar-card">
+                    <h4>Discover & Analyze</h4>
+                    <p>Verify requirements, structure technical documentation, manage databases, and prepare accurate analytical reports.</p>
+                </div>
+                <div class="pillar-card">
+                    <h4>Design & Implement</h4>
+                    <p>Develop responsive, user-friendly interfaces using HTML5, CSS3/SASS, JavaScript, React, and Bootstrap with strict cross-browser compatibility.</p>
+                </div>
+                <div class="pillar-card">
+                    <h4>Deliver & Coordinate</h4>
+                    <p>Monitor project timelines, guide development teams via Jira, and conduct unit, integration, and QA testing.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="portfolio">
